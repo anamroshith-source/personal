@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kethan | Personal Website</title>
+
+<style>
+:root {
+  --bg: #f4f7fb;
+  --text: #222;
+  --card: #ffffff;
+  --accent: #1e90ff;
+}
+
+.dark {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #1e293b;
+  --accent: #38bdf8;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* PASSWORD SCREEN */
+#lock {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4facfe, #00c6ff);
+  color: white;
+  text-align: center;
+}
+
+.lock-box {
+  background: rgba(0,0,0,0.25);
+  padding: 40px;
+  border-radius: 16px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* SITE */
+#site {
+  display: none;
+}
+
+/* DARK MODE */
+.toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: var(--card);
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  font-weight: bold;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, var(--accent), #00c6ff);
+  color: white;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+header h1 {
+  font-size: 3rem;
+}
+
+header p {
+  font-size: 1.2rem;
+}
+
+/* SECTIONS */
+section {
+  max-width: 1000px;
+  margin: 70px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  text-align: center;
+  color: var(--accent);
+  margin-bottom: 35px;
+  font-size: 2.2rem;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+/* FOOTER */
+footer {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lock">
+  <div class="lock-box">
+    <h1>🔒 Private Access</h1>
+    <p>Enter password to view website</p>
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button onclick="unlock()">Enter</button>
+    <p id="error"></p>
+  </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="site">
+
+<div class="toggle" onclick="toggleDark()">🌙 Dark Mode</div>
+
+<header>
+  <h1>Hi, I'm Kethan 👋</h1>
+  <p>Student | Curious Mind | Future Robotics Scientist 🤖</p>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <div class="card">
+    I am a student who enjoys science, technology, and learning how things work.
+    I am especially interested in robots and future technology.
+  </div>
+</section>
+
+<section>
+  <h2>Facts About Me</h2>
+  <div class="cards">
+    <div class="card">📘 Middle school student</div>
+    <div class="card">🔬 Science is my favorite subject</div>
+    <div class="card">🤖 Interested in robotics</div>
+    <div class="card">🧠 Curious and logical thinker</div>
+    <div class="card">💻 Enjoy using computers</div>
+    <div class="card">🚀 Love future technology</div>
+  </div>
+</section>
+
+<section>
+  <h2>My Interests</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="scientist.png">
+      Science experiments and ideas
+    </div>
+    <div class="card">
+      <img src="robot.png">
+      Robots and intelligent machines
+    </div>
+    <div class="card">
+      <img src="coding.png">
+      Using technology creatively
+    </div>
+    <div class="card">
+      <img src="lab.png">
+      Imagining future labs
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>My Goal</h2>
+  <div class="card">
+    My dream is to become a scientist who works on robots and intelligent systems
+    that help people in real life.
+  </div>
+</section>
+
+<footer>
+  © 2026 Kethan • Public Website with Password 🔐
+</footer>
+
+</div>
+
+<script>
+const correctPassword = "robot123"; // CHANGE THIS
+
+function unlock() {
+  const input = document.getElementById("password").value;
+  if (input === correctPassword) {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("site").style.display = "block";
+  } else {
+    document.getElementById("error").innerText = "Wrong password ❌";
+  }
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
